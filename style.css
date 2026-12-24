@@ -1,36 +1,51 @@
-:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--gold:#ffd98a;--ink:#fff8ee}
-*{box-sizing:border-box;margin:0}
+/* مشهد بملء الشاشة، والكلام طبقة هادية فوقه */
+:root{color-scheme:dark;--gold:#f6d59a;--ink:#fbf5ec;--soft:#e6d9d2;--glass:rgba(14,12,30,.38);--line:rgba(255,236,210,.22);
+--display:'Aref Ruqaa','Amiri',serif;--body:Tajawal,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font:19px/1.8 Tajawal,sans-serif;color:var(--ink);text-align:center;background:#0b1033;overflow:hidden}
-.bg{position:fixed;inset:0;transition:opacity 1.6s}
-#night{background:linear-gradient(#070b26,#27205a)}
-#dawn{background:linear-gradient(#23245c,#8a3f74 55%,#f27a54 80%,#ffc46b);opacity:0}
-#sun{position:fixed;left:50%;bottom:7%;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:radial-gradient(#fffbe0,#ffc04d 60%,#ff7a45);box-shadow:0 0 90px 30px #ff9d4d88;transform:translateY(110%);transition:transform 1.6s ease-out}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:20px;text-shadow:0 2px 12px #0009;z-index:1}
-h1{font:700 2rem/1.6 'Aref Ruqaa',serif;color:var(--gold);max-width:420px}
-p{max-width:420px}
-button{font:700 1.05rem Tajawal,sans-serif;width:min(320px,100%);padding:13px;border-radius:99px;border:1px solid #fff6;background:#0d0f30b0;color:var(--ink);cursor:pointer;backdrop-filter:blur(6px)}
-button:focus-visible{outline:3px solid var(--gold)}
-.in{animation:in .7s}
-@keyframes in{from{opacity:0;transform:scale(.9)}}
-#end{justify-content:flex-start;padding-top:46vh;overflow-y:auto}
-h1{background:linear-gradient(100deg,#ffd98a 30%,#fff 50%,#ff9f7a 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 8px #000a);animation:shine 4s linear infinite}
-h1.in{animation:in .7s,shine 4s linear infinite}
-@keyframes shine{to{background-position:-250% 0}}
-button{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;animation-fill-mode:both!important}
-button:nth-of-type(2){animation-delay:.15s}button:nth-of-type(3){animation-delay:.3s}
-button::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,#fff5,transparent);transform:skewX(-20deg);animation:sweep 3s infinite}
-@keyframes sweep{60%,100%{left:140%}}
-button:hover,button:active{transform:scale(1.04);box-shadow:0 0 22px #ffc46b99}
-.dots{display:flex;gap:10px}.dots i{width:10px;height:10px;border-radius:50%;background:#fff4}.dots i.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
-#birds{position:fixed;top:18%;left:-160px;width:140px;fill:none;stroke:#2a1a3f;stroke-width:2.5;stroke-linecap:round;opacity:0;transition:opacity 2s;pointer-events:none}
-.day #birds{opacity:1;animation:cross 16s linear infinite}
-@keyframes cross{to{transform:translate(calc(100vw + 320px),-60px)}}
-#birds path{animation:flap .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes flap{to{transform:scaleY(-.3)}}
-main{overflow-y:auto;justify-content:safe center}
-main>*{flex-shrink:0}
-input{width:min(320px,100%);padding:12px;border-radius:14px;border:1px solid #fff6;background:#0d0f30c0;color:var(--ink);font:16px Tajawal,sans-serif;text-align:center}
-.count{display:flex;gap:10px;direction:rtl}.count div{width:72px;padding:10px 0;border-radius:16px;border:1px solid #fff4;background:#0d0f30a0}.count b{display:block;font-size:1.8rem;color:var(--gold);font-variant-numeric:tabular-nums}.count span{font-size:.85rem}
+body{font:300 1.12rem/1.9 var(--body);color:var(--ink);background:#060a1c;overflow:hidden;direction:rtl;text-align:center;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#r{pointer-events:none}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;overflow-y:auto;
+padding-block:calc(24px + env(safe-area-inset-top,0px)) calc(24px + env(safe-area-inset-bottom,0px));
+padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));touch-action:pan-y}
+main>*{flex-shrink:0;max-width:min(430px,100%)}
+h1{font:700 clamp(1.9rem,8.4vw,2.7rem)/1.65 var(--display);color:var(--gold);text-wrap:balance;text-shadow:0 2px 24px rgba(5,3,20,.85),0 0 2px rgba(5,3,20,.6)}
+p{color:var(--soft);text-wrap:balance;text-shadow:0 1px 14px rgba(5,3,20,.95),0 0 4px rgba(5,3,20,.6)}
+button{font:500 1.05rem var(--body);color:var(--ink);cursor:pointer;background:var(--glass);border:1px solid var(--line);border-radius:999px;
+-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 8px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08);transition:background .25s,border-color .25s,transform .2s}
+main button,main a.btn{width:min(330px,100%);padding:13px 18px}
+main button:hover{background:rgba(70,45,70,.5);border-color:var(--gold)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.primary{background:linear-gradient(180deg,#f8dca6,#d9a661);color:#2a1608;border-color:transparent;font-weight:700;box-shadow:0 0 40px rgba(246,190,110,.35),inset 0 1px 0 #fff8}
+main button.primary:hover{background:linear-gradient(180deg,#ffe7bb,#e5b470)}
+a.btn{display:block;text-decoration:none;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;font-weight:500}
+.row{display:flex;gap:10px;width:min(330px,100%)}
+main .row button{flex:1;width:auto;padding:11px 8px;font-size:.98rem}
+.in{animation:in 1s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes in{from{opacity:0;transform:translateY(16px);filter:blur(8px)}}
+.track{display:flex;gap:8px;margin-top:6px}
+.track i{width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.18)}
+.track i.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+input{width:min(330px,100%);padding:13px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(10,8,24,.65);color:var(--ink);font:400 16px var(--body);text-align:center;user-select:text;-webkit-user-select:text}
+.count{display:flex;direction:rtl;gap:0;padding:14px 6px;border-block:1px solid var(--line)}
+.count div{width:clamp(66px,20vw,86px)}
+.count div+div{border-right:1px solid var(--line)}
+.count b{display:block;font:300 clamp(2rem,10vw,2.8rem)/1.3 var(--body);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(190,205,255,.55)}
+.count span{font-size:.82rem;color:var(--soft)}
+.card{width:100%;padding:18px 20px;border-radius:22px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.card dl{display:grid;gap:10px;text-align:right}
+.card dt{font-size:.85rem;color:var(--soft);opacity:.8}
+.card dd{font:700 1.3rem/1.7 var(--display);color:var(--gold)}
+main.end{justify-content:flex-start;padding-top:max(31vh,200px);padding-bottom:26vh;gap:8px}
+main.end h1{font-size:clamp(1.8rem,8vw,2.5rem)}
+main.end.scroll{padding-top:calc(28px + env(safe-area-inset-top,0px))}
+.wish{position:fixed;left:0;right:0;margin-inline:auto;bottom:32%;pointer-events:none;font:400 1.5rem/1.8 var(--display);color:#ffe2b0;text-shadow:0 0 20px #ff9a3c,0 2px 8px #000;animation:rise 7s ease-out forwards;z-index:3}
+@keyframes rise{0%{opacity:0;transform:translateY(30px)}18%{opacity:1}70%{opacity:.9}to{opacity:0;transform:translateY(-38vh) scale(.6)}}
+#mute{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));width:42px;height:42px;z-index:4;display:grid;place-items:center}
+#mute[hidden]{display:none}
+@media (max-height:700px){main.end{padding-top:max(29vh,180px);padding-bottom:16vh;font-size:1rem;gap:6px}main.end button{padding:9px 16px}main.end h1{font-size:1.65rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main.end h1,main.end p{text-shadow:0 1px 3px rgba(20,5,25,.9),0 0 18px rgba(20,5,25,.85)}
+main.end p{color:#fff6ee;font-weight:400}
